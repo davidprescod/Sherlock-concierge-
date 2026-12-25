@@ -1,0 +1,24 @@
+{
+  "name": "Sherlock — Assessment Concierge",
+  "short_name": "Sherlock",
+  "description": "Remote conversational concierge for the Sherlock AI UK vocational assessment suite.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f141c",
+  "theme_color": "#18202c",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#18202c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Sherlock — UK Assessment Concierge</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="header-left">
+        <sherlock-avatar id="header-avatar" state="greeting" size="sm" status-dot></sherlock-avatar>
+        <div class="header-meta">
+          <div class="header-title-row">
+            <h1>Sherlock</h1>
+            <span id="state-pill" class="state-pill" data-state="greeting">greeting</span>
+          </div>
+          <p class="header-sub">UK Assessment Concierge · Zero-PII</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="install-btn" class="icon-btn hidden" type="button" title="Install PWA">Install</button>
+        <button id="tier-btn" class="tier-btn" type="button" title="Switch API key tier">Prod</button>
+        <button id="audit-btn" class="icon-btn" type="button" title="View metadata-only audit log">Log</button>
+      </div>
+    </header>
+
+    <main id="chat-thread" class="chat-thread" aria-live="polite">
+      <section class="welcome-card" id="welcome-card">
+        <sherlock-avatar id="hero-avatar" state="greeting" size="lg"></sherlock-avatar>
+        <div class="welcome-copy">
+          <h2>Ready between visits.</h2>
+          <p>
+            Run a <strong>Brief</strong> audit, issue a <strong>Viva</strong> or
+            <strong>Voice Live</strong> link, check session gaps, or jump to
+            <strong>Desktop Workbench</strong> sign-off.
+          </p>
+          <p class="guardrail-note">
+            Zero learner PII stored · Human assessor sign-off required · Full portfolios go to Desktop <strong>Lens</strong>.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="composer-dock">
+      <div class="shortcut-chips" role="toolbar" aria-label="Quick actions">
+        <button class="chip" type="button" data-prompt="Audit Brief">Audit Brief</button>
+        <button class="chip" type="button" data-prompt="Send Viva Link for UNIT-302 learner LRN-402">Send Viva Link</button>
+        <button class="chip" type="button" data-prompt="Check Gaps">Check Gaps</button>
+        <button class="chip" type="button" data-prompt="Desktop Sign-off">Desktop Sign-off</button>
+      </div>
+
+      <form id="chat-form" class="composer-form" autocomplete="off">
+        <button
+          id="mic-btn"
+          class="mic-btn"
+          type="button"
+          aria-label="Hold to speak"
+          title="Hold to speak"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" x2="12" y1="19" y2="22"/>
+          </svg>
+        </button>
+        <textarea
+          id="chat-input"
+          rows="1"
+          placeholder="Ask Sherlock or hold mic…"
+          aria-label="Message Sherlock"
+        ></textarea>
+        <button id="send-btn" class="send-btn" type="submit" aria-label="Send message">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m22 2-7 20-4-9-9-4Z"/>
+            <path d="M22 2 11 13"/>
+          </svg>
+        </button>
+      </form>
+      <div id="mic-status" class="mic-status hidden">Listening… release to send</div>
+    </footer>
+  </div>
+
+  <dialog id="audit-dialog" class="audit-dialog">
+    <div class="dialog-head">
+      <h3>Metadata Audit Log (Zero-PII)</h3>
+      <button id="close-audit-btn" class="icon-btn" type="button">Close</button>
+    </div>
+    <p class="dialog-sub">Only timestamp, tool name, anonymous learner code, and status are recorded.</p>
+    <div id="audit-list" class="audit-list"></div>
+  </dialog>
+
+  <script type="module" src="/js/sherlock-avatar.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
